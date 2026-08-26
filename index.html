@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emberveil — Action RPG</title>
+  <link rel="stylesheet" href="src/ui/style.css">
+</head>
+<body>
+  <canvas id="gameCanvas"></canvas>
+  <div id="ui-layer"></div>
+  <div id="console-overlay"></div>
+
+  <!-- Core -->
+  <script src="src/core/config.js"></script>
+  <script src="src/core/utils.js"></script>
+  <script src="src/core/draw.js"></script>
+  <script src="src/core/input.js"></script>
+  <script src="src/core/camera.js"></script>
+  <script src="src/core/audio.js"></script>
+  <script src="src/core/game.js"></script>
+
+  <!-- Data -->
+  <script src="src/data/items.js"></script>
+  <script src="src/data/enemies.js"></script>
+  <script src="src/data/abilities.js"></script>
+
+  <!-- World -->
+  <script src="src/world/tilemap.js"></script>
+  <script src="src/world/props.js"></script>
+  <script src="src/world/worldgen.js"></script>
+  <script src="src/world/world.js"></script>
+
+  <!-- Entities -->
+  <script src="src/entities/entity.js"></script>
+  <script src="src/entities/player.js"></script>
+  <script src="src/entities/enemy.js"></script>
+  <script src="src/entities/boss.js"></script>
+  <script src="src/entities/npc.js"></script>
+  <script src="src/entities/projectile.js"></script>
+
+  <!-- Combat -->
+  <script src="src/combat/combat.js"></script>
+  <script src="src/combat/effects.js"></script>
+
+  <!-- Systems -->
+  <script src="src/systems/inventory.js"></script>
+  <script src="src/systems/loot.js"></script>
+  <script src="src/systems/quests.js"></script>
+  <script src="src/systems/save.js"></script>
+
+  <!-- Net -->
+  <script src="src/net/protocol.js"></script>
+  <script src="src/net/network.js"></script>
+
+  <!-- UI -->
+  <script src="src/ui/hud.js"></script>
+  <script src="src/ui/menus.js"></script>
+  <script src="src/ui/menus_inventory.js"></script>
+  <script src="src/ui/console.js"></script>
+</body>
+</html>
