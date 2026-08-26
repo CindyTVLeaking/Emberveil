@@ -1,20 +1,15 @@
-/* Emberveil — Tilemap (stub for compatibility) */
+/* src/world/tilemap.js - Tile System */
 const TileMap = {
-  tiles: [],
-  width: 100,
-  height: 100,
-  
-  getTile(x, y) {
-    return this.tiles[y]?.[x] || null;
-  },
-  
-  setTile(x, y, tile) {
-    if (!this.tiles[y]) this.tiles[y] = [];
-    this.tiles[y][x] = tile;
-  },
-  
-  isWalkable(x, y) {
-    const tile = this.getTile(x, y);
-    return tile ? tile.walkable : false;
-  }
+    types: {
+        grass: { color: '#2d5a27', detail: true },
+        dirt: { color: '#5c4033', detail: true },
+        stone: { color: '#696969', detail: false },
+        sand: { color: '#c2b280', detail: true },
+        void: { color: '#1a0a2e', detail: false },
+        ember: { color: '#8b0000', detail: true }
+    },
+    
+    create(type, x, y) {
+        return { type, ...this.types[type], x, y };
+    }
 };

@@ -1,62 +1,169 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Emberveil — Action RPG</title>
-  <link rel="stylesheet" href="src/ui/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Emberveil: Veil of Cinders</title>
+    <link rel="stylesheet" href="src/ui/style.css">
 </head>
 <body>
-  <canvas id="gameCanvas"></canvas>
-  <div id="ui-layer"></div>
-  <div id="console-overlay"></div>
+    <canvas id="gameCanvas"></canvas>
+    
+    <!-- Main Menu -->
+    <div id="mainMenu" class="modal">
+        <h1>EMBERVEIL</h1>
+        <p>Veil of Cinders - Hyper Action RPG</p>
+        <div class="menu-buttons">
+            <button class="btn btn-primary" onclick="Game.showCharCreate()">New Game</button>
+            <button class="btn" onclick="Game.loadGame()">Continue</button>
+            <button class="btn" onclick="Game.showSettings()">Settings</button>
+            <button class="btn" onclick="Game.showCredits()">Credits</button>
+        </div>
+    </div>
 
-  <!-- Core -->
-  <script src="src/core/config.js"></script>
-  <script src="src/core/utils.js"></script>
-  <script src="src/core/draw.js"></script>
-  <script src="src/core/input.js"></script>
-  <script src="src/core/camera.js"></script>
-  <script src="src/core/audio.js"></script>
-  <script src="src/core/game.js"></script>
+    <!-- Character Creation -->
+    <div id="charCreateScreen" class="modal" style="display:none;">
+        <h1>CHARACTER CREATION</h1>
+        <div class="char-create-content">
+            <div class="preview-container">
+                <canvas id="charPreviewCanvas" width="300" height="400"></canvas>
+            </div>
+            <div class="controls-grid">
+                <div class="control-group">
+                    <label>Profession</label>
+                    <select id="ccProfession" onchange="CharCreate.updatePreview()">
+                        <option value="Archon">Archon (Holy)</option>
+                        <option value="Dark Templar">Dark Templar (Void)</option>
+                        <option value="Zealot">Zealot (Fire)</option>
+                        <option value="Machinist">Machinist (Tech)</option>
+                        <option value="Primal">Primal (Nature)</option>
+                        <option value="Ghost">Ghost (Shadow)</option>
+                        <option value="High Templar">High Templar (Light/Dark)</option>
+                        <option value="Wraith">Wraith (Soul)</option>
+                        <option value="Defiler">Defiler (Plague)</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>Skin Tone</label>
+                    <select id="ccSkin" onchange="CharCreate.updatePreview()">
+                        <option value="0">Light</option>
+                        <option value="1">Fair</option>
+                        <option value="2">Medium</option>
+                        <option value="3">Dark</option>
+                        <option value="4">Deep</option>
+                        <option value="5">Ebony</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>Hair Color</label>
+                    <input type="color" id="ccHair" value="#8B4513" onchange="CharCreate.updatePreview()">
+                </div>
+                <div class="control-group">
+                    <label>Accent Color</label>
+                    <input type="color" id="ccAccent" value="#00ccff" onchange="CharCreate.updatePreview()">
+                </div>
+            </div>
+        </div>
+        <div style="display:flex; gap:1rem; margin-top:1rem;">
+            <button class="btn btn-primary" onclick="CharCreate.startGame()">Start Journey</button>
+            <button class="btn" onclick="Game.showMainMenu()">Back</button>
+        </div>
+    </div>
 
-  <!-- Data -->
-  <script src="src/data/items.js"></script>
-  <script src="src/data/enemies.js"></script>
-  <script src="src/data/abilities.js"></script>
+    <!-- HUD -->
+    <div id="hud">
+        <div id="questTracker">
+            <h3>Current Quest</h3>
+            <div id="questObjectives"></div>
+        </div>
+        <div id="skillBar">
+            <div class="skill-slot"><div class="cooldown-overlay"></div></div>
+            <div class="skill-slot"><div class="cooldown-overlay"></div></div>
+            <div class="skill-slot"><div class="cooldown-overlay"></div></div>
+            <div class="skill-slot"><div class="cooldown-overlay"></div></div>
+        </div>
+        <div class="hud-bar">
+            <div class="bar-container" id="hpBar">
+                <div class="bar-fill" style="width:100%;"></div>
+                <span class="bar-text">HP</span>
+            </div>
+            <div class="bar-container" id="mpBar">
+                <div class="bar-fill" style="width:100%;"></div>
+                <span class="bar-text">MP</span>
+            </div>
+            <div class="bar-container" id="xpBar">
+                <div class="bar-fill" style="width:0%;"></div>
+                <span class="bar-text">XP</span>
+            </div>
+        </div>
+    </div>
 
-  <!-- World -->
-  <script src="src/world/tilemap.js"></script>
-  <script src="src/world/props.js"></script>
-  <script src="src/world/worldgen.js"></script>
-  <script src="src/world/world.js"></script>
+    <!-- Console -->
+    <div id="console"></div>
 
-  <!-- Entities -->
-  <script src="src/entities/entity.js"></script>
-  <script src="src/entities/player.js"></script>
-  <script src="src/entities/enemy.js"></script>
-  <script src="src/entities/boss.js"></script>
-  <script src="src/entities/npc.js"></script>
-  <script src="src/entities/projectile.js"></script>
+    <!-- Scripts -->
+    <script src="src/core/config.js"></script>
+    <script src="src/core/utils.js"></script>
+    <script src="src/core/draw.js"></script>
+    <script src="src/core/input.js"></script>
+    <script src="src/core/camera.js"></script>
+    <script src="src/core/audio.js"></script>
+    <script src="src/data/items.js"></script>
+    <script src="src/data/enemies.js"></script>
+    <script src="src/data/abilities.js"></script>
+    <script src="src/world/tilemap.js"></script>
+    <script src="src/world/worldgen.js"></script>
+    <script src="src/world/props.js"></script>
+    <script src="src/world/world.js"></script>
+    <script src="src/entities/entity.js"></script>
+    <script src="src/entities/player.js"></script>
+    <script src="src/entities/enemy.js"></script>
+    <script src="src/entities/boss.js"></script>
+    <script src="src/entities/npc.js"></script>
+    <script src="src/entities/projectile.js"></script>
+    <script src="src/combat/combat.js"></script>
+    <script src="src/combat/effects.js"></script>
+    <script src="src/systems/inventory.js"></script>
+    <script src="src/systems/loot.js"></script>
+    <script src="src/systems/quests.js"></script>
+    <script src="src/systems/save.js"></script>
+    <script src="src/systems/crafting_enhanced.js"></script>
+    <script src="src/systems/socket_system.js"></script>
+    <script src="src/systems/gear_sets.js"></script>
+    <script src="src/net/protocol.js"></script>
+    <script src="src/net/network.js"></script>
+    <script src="src/ui/hud.js"></script>
+    <script src="src/ui/menus.js"></script>
+    <script src="src/ui/console.js"></script>
+    <script src="src/core/game.js"></script>
 
-  <!-- Combat -->
-  <script src="src/combat/combat.js"></script>
-  <script src="src/combat/effects.js"></script>
-
-  <!-- Systems -->
-  <script src="src/systems/inventory.js"></script>
-  <script src="src/systems/loot.js"></script>
-  <script src="src/systems/quests.js"></script>
-  <script src="src/systems/save.js"></script>
-
-  <!-- Net -->
-  <script src="src/net/protocol.js"></script>
-  <script src="src/net/network.js"></script>
-
-  <!-- UI -->
-  <script src="src/ui/hud.js"></script>
-  <script src="src/ui/menus.js"></script>
-  <script src="src/ui/menus_inventory.js"></script>
-  <script src="src/ui/console.js"></script>
+    <script>
+        // Initialize Game
+        window.addEventListener('load', () => {
+            Game.init();
+            CharCreate = {
+                data: { profession: 'Archon', skinIndex: 0, hairColor: '#8B4513', accentColor: '#00ccff' },
+                canvas: document.getElementById('charPreviewCanvas'),
+                ctx: document.getElementById('charPreviewCanvas').getContext('2d'),
+                updatePreview() {
+                    this.data.profession = document.getElementById('ccProfession').value;
+                    this.data.skinIndex = parseInt(document.getElementById('ccSkin').value);
+                    this.data.hairColor = document.getElementById('ccHair').value;
+                    this.data.accentColor = document.getElementById('ccAccent').value;
+                    this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+                    const previewPlayer = {
+                        x: 150, y: 200, mouseX: 300, mouseY: 200,
+                        profession: this.data.profession, skinIndex: this.data.skinIndex,
+                        hairColor: this.data.hairColor, gear: {}, scale: 1.5, iframes: 0
+                    };
+                    Draw.drawPlayer(this.ctx, previewPlayer, Date.now() / 1000);
+                },
+                startGame() {
+                    Game.startNew(this.data);
+                }
+            };
+            CharCreate.updatePreview();
+        });
+    </script>
 </body>
 </html>

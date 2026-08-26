@@ -1,12 +1,4 @@
-/* Emberveil — Props (stub for compatibility) */
+/* src/world/props.js - World Props (Placeholders) */
 const Props = {
-  list: [],
-  
-  add(prop) {
-    this.list.push(prop);
-  },
-  
-  remove(index) {
-    this.list.splice(index, 1);
-  }
+    list: []
 };
