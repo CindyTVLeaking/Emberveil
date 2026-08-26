@@ -1,4 +1,4 @@
-/* Emberveil — UI Stylesheet */
+/* Emberveil — UI Stylesheet (Premium, Responsive, Centered) */
 * {
   margin: 0;
   padding: 0;
@@ -11,6 +11,8 @@ body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   color: #fff;
   user-select: none;
+  width: 100vw;
+  height: 100vh;
 }
 
 #gameCanvas {
@@ -19,6 +21,8 @@ body {
   top: 0;
   left: 0;
   z-index: 1;
+  width: 100%;
+  height: 100%;
 }
 
 #ui-layer {
@@ -29,6 +33,7 @@ body {
   height: 100%;
   z-index: 10;
   pointer-events: none;
+  overflow: hidden;
 }
 
 #ui-layer > * {
@@ -54,9 +59,9 @@ body {
   display: block;
 }
 
-/* Menus */
+/* Menus - Perfectly Centered with Max Constraints */
 .menu {
-  position: absolute;
+  position: fixed;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
@@ -67,10 +72,14 @@ body {
   text-align: center;
   box-shadow: 0 0 30px rgba(0, 0, 0, 0.8), 0 0 10px rgba(74, 144, 217, 0.3);
   min-width: 400px;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  z-index: 1000;
 }
 
 .menu h1 {
-  font-size: 48px;
+  font-size: clamp(32px, 5vw, 48px);
   color: #ffd700;
   text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
   margin-bottom: 5px;
@@ -78,7 +87,7 @@ body {
 }
 
 .menu h2 {
-  font-size: 28px;
+  font-size: clamp(20px, 3vw, 28px);
   color: #e0e0e0;
   margin-bottom: 25px;
 }
@@ -94,13 +103,14 @@ body {
   width: 100%;
   padding: 15px 30px;
   margin: 10px 0;
-  font-size: 18px;
+  font-size: clamp(14px, 2vw, 18px);
   background: linear-gradient(180deg, #2a2a4a 0%, #1a1a3a 100%);
   border: 2px solid #4a4a6a;
   border-radius: 5px;
   color: #fff;
   cursor: pointer;
   transition: all 0.2s;
+  white-space: nowrap;
 }
 
 .menu button:hover:not(:disabled) {
@@ -119,7 +129,13 @@ body {
   background: linear-gradient(180deg, #4a4a6a 0%, #3a3a5a 100%);
 }
 
-/* Character Creation */
+/* Character Creation - Scrollable Container */
+.char-creation-container {
+  max-height: 70vh;
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
 .profession-select {
   display: flex;
   flex-wrap: wrap;
@@ -130,12 +146,13 @@ body {
 
 .prof-btn {
   padding: 8px 15px;
-  font-size: 14px;
+  font-size: 13px;
   background: #2a2a4a;
   border: 1px solid #4a4a6a;
   border-radius: 4px;
   color: #fff;
   cursor: pointer;
+  transition: all 0.2s;
 }
 
 .prof-btn:hover {
@@ -158,7 +175,7 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .color-pickers input[type="color"] {
@@ -179,6 +196,7 @@ body {
   border: 2px solid #4a4a6a;
   border-radius: 8px;
   background: #1a1a2e;
+  max-width: 100%;
 }
 
 /* HUD Elements */

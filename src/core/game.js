@@ -126,7 +126,16 @@ class Game {
       previewCtx.clearRect(0, 0, 200, 300);
       previewCtx.fillStyle = '#1a1a2e';
       previewCtx.fillRect(0, 0, 200, 300);
-      Draw.drawPlayer(previewCtx, selectedProfession, colors, 4, Date.now() * 0.005);
+      // Draw high-fidelity preview with anatomical model
+      const appearance = {
+        skinLight: colors.skin,
+        skinDark: Draw.darken(colors.skin, 40),
+        hairColor: colors.hair,
+        outfitColor: colors.body,
+        accentColor: colors.accent
+      };
+      const equipment = {}; // Start with no gear
+      Draw.drawPlayer(previewCtx, 100, 150, 0, { moveSpeed: 0, dead: false, iframes: 0 }, appearance, equipment, selectedProfession);
       requestAnimationFrame(drawPreview);
     };
     drawPreview();

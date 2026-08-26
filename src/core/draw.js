@@ -179,6 +179,11 @@ const Draw = {
     }
   },
 
+  // Darken hex color helper
+  darken(color, percent) {
+    return this.lighten(color, -percent);
+  },
+
   // Draw weapon based on type and rarity with sockets
   drawWeapon(ctx, item, offsetX, offsetY, angle, isBack = false) {
     ctx.save();
